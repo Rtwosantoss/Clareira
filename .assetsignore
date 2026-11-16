@@ -1,0 +1,9 @@
+# Arquivos do repositório que não devem ser publicados no site
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+README.md
+audios
+_original
+.claude
