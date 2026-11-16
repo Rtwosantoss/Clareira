@@ -2,15 +2,16 @@
 /* ---------- render ---------- */
 function renderChrome(){
   $('#nav').innerHTML=TABS.map(function(t){return '<button data-act="tab" data-v="'+t.id+'"'+(S.tab===t.id?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+t.i+'</svg>'+t.l+'</button>';}).join('');
-  var p=$('#planpill');p.textContent=S.sub?'Assinante':'Plano gratuito';p.className='planpill'+(S.sub?' on':'');
+  var p=$('#planpill');p.textContent=S.sub?'App completo':'Demonstração';p.className='planpill'+(S.sub?' on':'');
 }
 function renderMain(){
   var d=S.detail,h;
-  TR=null;
-  if(d){h=d.type==='story'?vStory():d.type==='guide'?vGuide():d.type==='paint'?vPaint():d.type==='game'?vGame():vTrace();}
+  TR=null;musicStop();
+  if(d){h=d.type==='story'?vStory():d.type==='song'?vSong():d.type==='guide'?vGuide():d.type==='paint'?vPaint():d.type==='game'?vGame():vTrace();}
   else h={inicio:vInicio,historias:vHistorias,pais:vPais,atividades:vAtividades,selos:vSelos,planos:vPlanos}[S.tab]();
   $('#main').innerHTML=h;
   if(d&&d.type==='trace')initTrace();
+  if(d&&d.type==='song')songInit();
   drawPaintCanvases();
 }
 var TEMAS=['auto','claro','escuro'];
@@ -33,7 +34,7 @@ function paintRegion(cv,i){
   var big=Object.keys(S.paint).filter(function(pk){var ff=S.paint[pk];return Object.keys(ff).filter(function(k){return ff[k].toUpperCase()!=='#FFFFFF';}).length>=6;}).length;
   if(big>=3)award('colorido');
 }
-function openStory(id){var s=STORIES.filter(function(x){return x.id===id})[0];if(!worldOpen(storyWorld(s))){toast('Esse mundo ainda está fechado. Ganhe mais selos!');return;}gate(s.free,function(){S.detail={type:'story',id:id,page:0};renderMain();irAoTopo();});}
+function openStory(id){var s=STORIES.filter(function(x){return x.id===id})[0];if(!S.sub&&storyWorld(s)==='folclore'){gate(false,function(){});return;}if(!worldOpen(storyWorld(s))){toast('Esse mundo ainda está fechado. Ganhe mais selos!');return;}gate(s.free,function(){S.detail={type:'story',id:id,page:0};renderMain();irAoTopo();});}
 function openGuide(id){var g=GUIDES.filter(function(x){return x.id===id})[0];gate(g.free,function(){S.detail={type:'guide',id:id};renderMain();irAoTopo();});}
 function openPaint(key){gate(pinfo(key).free,function(){S.detail={type:'paint',key:key};S.hist=[];renderMain();irAoTopo();});}
 function openTrace(kind){
@@ -60,6 +61,7 @@ document.addEventListener('click',function(e){
   else if(a==='world'){
     var w=worldById(v);
     if(w.soon)toast(w.n+': chega em breve!');
+    else if(!S.sub&&v==='folclore')gate(false,function(){});
     else if(!worldOpen(v))toast('Faltam '+(w.need-nSelos())+' selos para abrir '+w.n+'. Leia, pinte e jogue para ganhar!');
     else if(!w.ready)toast(w.n+' já está aberto. As histórias chegam em breve!');
     else {S.world=v;applyWorld();S.tab='inicio';S.detail=null;S.act=null;S.filter='todas';renderAll();irAoTopo();toast(v==='folclore'?'🌀 Bem-vindo ao Folclore!':'🌳 De volta à floresta!');}
@@ -70,6 +72,13 @@ document.addEventListener('click',function(e){
   else if(a==='age'){S.profile.age=v;save();renderMain();}
   else if(a==='filter'){S.filter=v;renderMain();}
   else if(a==='story')openStory(id);
+  else if(a==='song'){var sg=songById(id);gate(sg.free,function(){S.detail={type:'song',id:id};renderMain();irAoTopo();});}
+  else if(a==='songplay')songToggle();
+  else if(a==='songloop')songLoop(el);
+  else if(a==='syncmark')syncMark();
+  else if(a==='syncback')syncBack();
+  else if(a==='syncreset')syncReset();
+  else if(a==='synccopy')syncCopy();
   else if(a==='guide')openGuide(id);
   else if(a==='paint')openPaint(id);
   else if(a==='trace')openTrace(v);
@@ -97,17 +106,19 @@ document.addEventListener('click',function(e){
   else if(a==='cursive'){T.cursive=!T.cursive;renderMain();}
   else if(a==='brush'){T.color=v;document.querySelectorAll('.sw').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.v===v));});}
   else if(a==='tclear'){if(TR){TR.strokes=[];paintTrace();resetTraceResult();}}
-  else if(a==='subscribe'){
-    var fn=pending;pending=null;S.sub=v;save();closeSheet();renderAll();toast('Assinatura simulada: tudo liberado');if(fn)fn();
-  }
-  else if(a==='unsub'){S.sub=false;save();renderAll();toast('Você voltou ao plano gratuito');}
+  else if(a==='comprar')comprar();
+  else if(a==='unlock')tryUnlock();
+  else if(a==='gocode'){closeSheet();S.tab='planos';S.detail=null;S.act=null;renderAll();irAoTopo();}
+  else if(a==='unsub'){S.sub=false;save();renderAll();toast('App completo removido deste aparelho');}
   else if(a==='sheetclose')closeSheet();
 });
 document.addEventListener('input',function(e){
+  if(e.target.id==='songseek'){songSeek(e.target.value);return;}
   if(e.target.id==='kidname'){S.profile.name=e.target.value;save();var h=$('#hello-name');if(h)h.textContent=e.target.value.trim()||'pequeno explorador';}
   else if(e.target.id==='tname'){S.trace.name=e.target.value;if(TR){TR.strokes=[];paintTrace();resetTraceResult();}}
 });
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet();});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id==='codein'){tryUnlock();return;}
+  if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet();});
 
 Object.keys(CUT).forEach(function(k){document.documentElement.style.setProperty('--i-'+k,'url('+CUT[k]+')');});
 applyTema();applyWorld();renderAll();

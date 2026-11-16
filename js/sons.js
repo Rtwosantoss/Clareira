@@ -40,7 +40,8 @@ function sayMk(t){
 var GRAV={};
 'a e i o u'.split(' ').forEach(function(x){GRAV['vogal-'+x]=1;});
 'ba be bi bo bu ca ce ci co cu da de di do du fa fe fi fo fu ga ge gi go gu ja je ji jo ju ka ke ki ko ku la le li lo lu ma me mi mo mu na ne ni no nu pa pe pi po pu qua que qui quo ra re ri ro ru sa se si so su ta te ti to tu va ve vi vo vu xa xe xi xo xu za ze zi zo zu'.split(' ').forEach(function(x){GRAV['silaba-'+x]=1;});
-function gravSrc(k){var h=/^silaba-h([aeiou])$/.exec(k||'');if(h)k='vogal-'+h[1]; /* H não tem som: HA soa como A */
+for(var gi=0;gi<=10;gi++)GRAV['num-'+gi]=1;
+function gravSrc(k){var nm=/^num-(\d+)$/.exec(k||'');if(nm)return 'audio/numeros/'+nm[1]+'.mp3';var h=/^silaba-h([aeiou])$/.exec(k||'');if(h)k='vogal-'+h[1]; /* H não tem som: HA soa como A */
   if(!k||!GRAV[k])return null;var p=k.split('-');return 'audio/'+(p[0]==='vogal'?'vogais':'silabas')+'/'+p[1]+'.wav';}
 /* as gravações são baixadas antes e tocadas de um blob: o servidor do claude.ai não atende o player de áudio direto (Safari exige pedidos por partes) */
 var GURL={},GPROM={},AEL=null,TOK=0;
@@ -50,7 +51,7 @@ function gravLoad(src){
     GPROM[src]=fetch(src).then(function(r){
       if(!r.ok||/text\/html/.test(r.headers.get('content-type')||''))throw new Error('sem gravação');
       return r.arrayBuffer();
-    }).then(function(b){return GURL[src]=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));});
+    }).then(function(b){return GURL[src]=URL.createObjectURL(new Blob([b],{type:/\.mp3$/.test(src)?'audio/mpeg':'audio/wav'}));});
     GPROM[src].catch(function(){delete GPROM[src];});
   }
   return GPROM[src];
@@ -120,23 +121,24 @@ var NUMS=[['0','zero','🥚'],['1','um','🍎'],['2','dois','🐞'],['3','três'
 function sayNum(el){
   stopAll();
   var t=el&&el.dataset.t;if(!t)return;
-  speak(t);
+  sayOne(t,el.dataset.a);
   S.numN=(S.numN||0)+1;if(S.numN>=5)award('contador');
   if(el){el.classList.add('on');setTimeout(function(){el.classList.remove('on');},900);}
 }
 function sayNumAll(){
-  stopAll();var i=1;
+  stopAll();var i=0;
   var mark=function(n){document.querySelectorAll('.ncard.on').forEach(function(b){b.classList.remove('on');});var b=n!=null&&document.querySelector('.ncard[data-n="'+n+'"]');if(b){b.classList.add('on');b.scrollIntoView&&b.scrollIntoView({block:'nearest',behavior:'smooth'});}};
   (function next(){
     if(i>10){setTimeout(function(){mark(null);},200);award('contador');return;}
     var n=i++;mark(n);
-    if(!speak(NUMS[n][1],function(){setTimeout(next,200);}))mark(null);
+    if(!sayOne(NUMS[n][1],'num-'+n,function(){setTimeout(next,450);}))mark(null);
   })();
 }
 function vNums(){
+  gravPreload(NUMS.map(function(n){return 'num-'+n[0];}));
   var cards=NUMS.map(function(n,i){
     var k=+n[0],dots=k?Array(k+1).join(n[2]):'';
-    return '<button class="ncard nc'+(i%5)+'" data-act="num" data-n="'+n[0]+'" data-t="'+n[1]+'" aria-label="Ouvir o número '+n[1]+'"><span class="nd">'+n[0]+'</span><span class="nn">'+n[1]+'</span><span class="ne" aria-hidden="true">'+(dots||'—')+'</span></button>';
+    return '<button class="ncard nc'+(i%5)+'" data-act="num" data-n="'+n[0]+'" data-a="num-'+n[0]+'" data-t="'+n[1]+'" aria-label="Ouvir o número '+n[1]+'"><span class="nd">'+n[0]+'</span><span class="nn">'+n[1]+'</span><span class="ne" aria-hidden="true">'+(dots||'—')+'</span></button>';
   }).join('');
   return '<div class="ngrid">'+cards+'</div><div class="row"><button class="btn fox" data-act="numall">🔊 Contar até 10</button><button class="btn ghost" data-act="numtrace" data-v="1">✍️ Treinar a escrever</button></div>';
 }

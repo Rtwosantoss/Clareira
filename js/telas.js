@@ -7,8 +7,8 @@ function traceThumb(kind){
 }
 function actCard(kind,key){
   if(kind==='cal'){var dk=S.profile.age==='3-5'?'vogais':'silabas';
-    return '<button class="card tcard" data-act="trace" data-v="'+dk+'"><div class="cover wide"><div class="sy-cv"><b>BA</b><b>BE</b><b>BI</b><span aria-hidden="true">🔊</span></div></div><div class="cbody"><p class="eyebrow">Aprender</p><h3>Estudos</h3><p class="meta">Vogais, sílabas com som, letras para traçar e o nome da criança</p></div></button>';}
-  if(kind==='paint') return '<button class="card tcard" data-act="paint" data-id="'+key+'"><div class="cover">'+'<canvas class="pthumb" data-pk="'+key+'" width="'+PMAP[key].w+'" height="'+PMAP[key].h+'" aria-hidden="true"></canvas>'+lockTag(pinfo(key).free)+'</div><div class="cbody"><p class="eyebrow">Pintar</p><h3>'+pinfo(key).name+'</h3><p class="meta">Toque numa parte do desenho para colorir</p></div></button>';
+    return '<button class="card tcard" data-act="trace" data-v="'+dk+'"><div class="cover wide">'+gArt('estudos',1)+'</div><div class="cbody"><p class="eyebrow">Aprender</p><h3>Estudos</h3><p class="meta">Vogais, sílabas com som, letras para traçar e o nome da criança</p></div></button>';}
+  if(kind==='paint') return '<button class="card tcard" data-act="paint" data-id="'+key+'"><div class="cover">'+'<canvas class="pthumb" data-pk="'+key+'" width="'+PDIM[key][0]+'" height="'+PDIM[key][1]+'" aria-hidden="true"></canvas>'+lockTag(pinfo(key).free)+'</div><div class="cbody"><p class="eyebrow">Pintar</p><h3>'+pinfo(key).name+'</h3><p class="meta">Toque numa parte do desenho para colorir</p></div></button>';
   var T={pre:['Pré-escrita','Linhas, ondas e laços para soltar a mão','3 a 5 anos'],letra:['Letras','Pinte por cima do contorno de cada letra','6 a 8 anos'],nome:['Meu nome','Treine escrever o nome da criança','Todas as idades']}[kind];
   return '<button class="card tcard" data-act="trace" data-v="'+kind+'"><div class="cover" style="background:var(--paper)">'+traceThumb(key)+'</div><div class="cbody"><p class="eyebrow">Caligrafia</p><h3>'+T[0]+'</h3><p class="meta">'+T[1]+' · '+T[2]+'</p></div></button>';
 }
@@ -39,6 +39,7 @@ function worldsSection(){
   var cards=WORLDS.map(function(w){
     var open=worldOpen(w.id),st;
     if(w.soon)st='Em breve';
+    else if(w.id==='folclore'&&!S.sub)st='🔒 App completo';
     else if(open&&w.ready)st='Aberto';
     else if(open)st='Aberto! As lendas chegam em breve';
     else st='🔒 Faltam '+(w.need-n)+(w.need-n===1?' selo':' selos');
@@ -52,7 +53,7 @@ function vInicio(){
   var pool=STORIES.filter(function(s){return s.age===S.profile.age&&storyWorld(s)===S.world&&worldOpen(storyWorld(s))}), st=pool[d%pool.length];
   var gi=d%GUIDES.length, gd=GUIDES[gi];
   var act=(d%2===0)?actCard('paint',pkeys()[d%pkeys().length]):actCard('cal');
-  var ban=S.sub?'':'<div class="banner"><p><b>Quer tudo liberado?</b> Experimente a assinatura mensal por 7 dias, sem compromisso.</p><button class="btn fox" data-act="tab" data-v="planos">Ver planos</button></div>';
+  var ban=S.sub?'':'<div class="banner"><p><b>Quer tudo liberado?</b> App completo por '+LOJA.preco+', pagamento único, sem mensalidade e com garantia de 7 dias.</p><button class="btn fox" data-act="tab" data-v="planos">Ver o app completo</button></div>';
   return '<div class="view">'+
   '<section class="hero"><div class="hero-body"><p class="eyebrow">'+(S.world==='folclore'?'Clareira do Folclore, lendas do Brasil':'Clareira, a floresta de histórias')+'</p>'+
    '<h1>'+g+', <span id="hello-name">'+(nm?esc(nm):'pequeno explorador')+'</span></h1>'+
@@ -70,10 +71,10 @@ function vInicio(){
 }
 
 function vHistorias(){
-  var f=S.filter, list=STORIES.filter(function(s){return storyWorld(s)===S.world&&worldOpen(storyWorld(s))&&(f==='todas'||s.age===f)}), fk=worldById('folclore'), lockfk=(S.world==='floresta'&&!worldOpen('folclore'))?'<div class="selprog"><p><b>🌀 Mundo do Folclore</b></p><p class="meta">🔒 Faltam '+(fk.need-nSelos())+(fk.need-nSelos()===1?' selo':' selos')+' para abrir 5 lendas brasileiras. Leia, pinte e jogue para ganhar selos!</p></div>':'';
+  var f=S.filter, list=STORIES.filter(function(s){return storyWorld(s)===S.world&&worldOpen(storyWorld(s))&&(f==='todas'||s.age===f)}), fk=worldById('folclore'), lockfk=(S.sub&&S.world==='floresta'&&!worldOpen('folclore'))?'<div class="selprog"><p><b>🌀 Mundo do Folclore</b></p><p class="meta">🔒 Faltam '+(fk.need-nSelos())+(fk.need-nSelos()===1?' selo':' selos')+' para abrir 6 lendas brasileiras. Leia, pinte e jogue para ganhar selos!</p></div>':'';
   return '<div class="view"><div class="sec"><h1>Histórias</h1><p class="lead">Contos curtos dos amigos da Clareira, para ler em voz alta e conversar depois.</p></div>'+
   '<div class="chips" role="group" aria-label="Filtrar por idade">'+[['todas','Todas'],['3-5','3–5 anos'],['6-8','6–8 anos']].map(function(x){return '<button class="chip" data-act="filter" data-v="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+x[1]+'</button>';}).join('')+'</div>'+
-  '<div class="grid">'+list.map(storyCard).join('')+'</div>'+lockfk+'</div>';
+  '<div class="grid">'+list.map(storyCard).join('')+'</div>'+folcloreTeaser()+lockfk+'</div>';
 }
 function vStory(){
   var s=STORIES.filter(function(x){return x.id===S.detail.id})[0], p=S.detail.page, last=p===s.pages.length-1;
@@ -103,16 +104,18 @@ function vGuide(){
 }
 function miniCard(act,h,cover,lock){return '<button class="card tcard mini" '+act+'><div class="cover">'+cover+(lock||'')+'</div><div class="cbody"><h3>'+h+'</h3></div></button>';}
 var CATS={
- pintar:{n:'Pintar',d:'Escolha um desenho e coloque cor',cv:function(){var k=pkeys()[0];return '<canvas class="pthumb" data-pk="'+k+'" width="'+PMAP[k].w+'" height="'+PMAP[k].h+'" aria-hidden="true"></canvas>';},
-  list:function(){return pkeys().map(function(k){return miniCard('data-act="paint" data-id="'+k+'"',pinfo(k).name.split(',')[0],'<canvas class="pthumb" data-pk="'+k+'" width="'+PMAP[k].w+'" height="'+PMAP[k].h+'" aria-hidden="true"></canvas>',lockTag(pinfo(k).free));}).join('');}},
+ pintar:{n:'Pintar',d:'Escolha um desenho e coloque cor',cv:function(){var k=pkeys()[0];return '<canvas class="pthumb" data-pk="'+k+'" width="'+PDIM[k][0]+'" height="'+PDIM[k][1]+'" aria-hidden="true"></canvas>';},
+  list:function(){return pkeys().map(function(k){return miniCard('data-act="paint" data-id="'+k+'"',pinfo(k).name.split(',')[0],'<canvas class="pthumb" data-pk="'+k+'" width="'+PDIM[k][0]+'" height="'+PDIM[k][1]+'" aria-hidden="true"></canvas>',lockTag(pinfo(k).free));}).join('');}},
  letras:{n:'Estudos',d:'Vogais, sílabas, números, caligrafia e o seu nome',cv:function(){return gArt('estudos',1);},
   list:function(){return [['vogais','Som das vogais'],['silabas','Sílabas'],['numeros','Números'],['pre','Caligrafia'],['nome','Meu nome']].map(function(x){return miniCard('data-act="trace" data-v="'+x[0]+'"',x[1],gArt({vogais:'vogais',silabas:'silabas',numeros:'numeros',pre:'caligrafia',nome:'nome'}[x[0]]));}).join('');}},
+ musica:{n:'Música',d:'Cante junto: letras, números, cores e o Hino',cv:function(){return '<div class="mus-cv" aria-hidden="true"><span>🎵</span><span>🎶</span></div>';},
+  cls:'songlist',list:function(){return songsNow().map(songRow).join('');}},
  jogos:{n:'Jogos',d:'Contra um bicho ou em dois',cv:function(){return gArt('velha',1);},
   list:function(){var E={velha:'❌⭕',ppt:'✊✋✌️',memoria:'🃏',erros:'🔍',palavras:'ABC'};return GKEYS.map(function(k){return miniCard('data-act="g_open" data-id="'+k+'"',GAMES[k].n,gArt(k),lockTag(GAMES[k].free));}).join('');}}
 };
 function vAtividades(){
   if(S.act&&CATS[S.act]){var c=CATS[S.act];
-    return '<div class="view"><button class="back" data-act="catback">'+BACK+'Atividades</button><div class="sec"><h1>'+c.n+'</h1><p class="lead">'+c.d+'</p></div><div class="minigrid">'+c.list()+'</div></div>';}
+    return '<div class="view"><button class="back" data-act="catback">'+BACK+'Atividades</button><div class="sec"><h1>'+c.n+'</h1><p class="lead">'+c.d+'</p></div><div class="'+(c.cls||'minigrid')+'">'+c.list()+'</div></div>';}
   return '<div class="view"><div class="sec"><h1>Atividades</h1><p class="lead">Escolha uma categoria.</p></div><div class="catgrid">'+Object.keys(CATS).map(function(k){var c=CATS[k];return '<button class="card tcard catcard" data-act="cat" data-v="'+k+'"><div class="cover">'+c.cv()+'</div><div class="cbody"><h3>'+c.n+'</h3><p class="meta">'+c.d+'</p></div></button>';}).join('')+'</div></div>';
 }
 function vAtividadesOld(){
@@ -120,4 +123,12 @@ function vAtividadesOld(){
   '<section class="sec"><h2>Pintar</h2><div class="grid">'+pkeys().map(function(k){return actCard('paint',k);}).join('')+'</div></section>'+
   '<section class="sec"><h2>Estudos</h2><div class="grid">'+actCard('cal')+'</div></section>'+
   '<section class="sec"><h2>Jogos</h2><p class="lead">Contra um bicho ou em dois, passando o aparelho.</p><div class="grid">'+GKEYS.map(gameCard).join('')+'</div></section></div>';
+}
+
+/* vitrine do Folclore na demonstração: o pai vê o que ganha com o app completo */
+function folcloreTeaser(){
+  if(S.sub||S.world!=='floresta')return '';
+  var fl=STORIES.filter(function(s){return storyWorld(s)==='folclore';});
+  if(!fl.length)return '';
+  return '<section class="sec"><h2>🌀 Mundo do Folclore</h2><p class="lead">'+fl.length+' lendas brasileiras contadas com carinho. Disponíveis no app completo.</p><div class="grid">'+fl.map(storyCard).join('')+'</div></section>';
 }

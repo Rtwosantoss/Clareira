@@ -4,7 +4,7 @@ var GAMES={
  velha:{n:'Jogo da velha',free:true,d:'Faça três na linha antes do outro.',a:'raposa'},
  ppt:{n:'Pedra, papel e tesoura',free:true,d:'Descubra o jeito de cada bicho jogar.',a:'urso'},
  erros:{n:'7 erros',free:false,d:'Ache as 7 diferenças entre as duas cenas.',a:'coruja'},
- memoria:{n:'Jogo da memória',free:true,d:'Vire duas cartas e ache os pares.',a:'raposa'},
+ memoria:{n:'Jogo da memória',free:false,d:'Vire duas cartas e ache os pares.',a:'raposa'},
  palavras:{n:'Caça-palavras',free:false,d:'Encontre os nomes escondidos na grade.',a:'ourico'}
 };
 var GKEYS=['velha','ppt','memoria','erros','palavras'];

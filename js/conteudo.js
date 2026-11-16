@@ -30,7 +30,7 @@ var STORIES=[
  'Rufa teve uma ideia: — Pergunte antes, e abrace com cuidado. Então Pico perguntou: — Posso dar um abraço de espinhos deitados? E foi chegando devagar, com os espinhos bem baixinhos.',
  'Deu certo! O abraço ficou macio e quentinho. E, quando alguém dizia "agora não", Pico acenava de longe e sorria. Isso também era um jeito de dar carinho.'],
  talk:['Por que os amigos disseram "ai"?','O que o Pico passou a fazer antes de abraçar?','Como você gosta de pedir um abraço?']},
-{id:'lua-dormir',t:'Lua e a Hora de Dormir',a:'coruja',age:'3-5',min:4,theme:'Rotina do sono',free:false,
+{id:'lua-dormir',t:'Lua e a Hora de Dormir',a:'coruja',age:'3-5',min:4,theme:'Rotina do sono',free:true,
  pages:[
  'Quando o sol nascia, Lua, a coruja, sabia que era hora de dormir. Mas hoje os olhos dela estavam bem arregalados. — Não estou com sono! — disse.',
  'Então Lua fez o que sempre fazia. Primeiro, lavou as asas na poça. Depois, bebeu um golinho de orvalho. Depois, escolheu uma música baixinha para cantarolar.',
@@ -182,6 +182,8 @@ var STICKERS=[
  {id:'colorido',a:'macaco',n:'Artista da selva',h:'Pinte 3 desenhos diferentes'},
  {id:'leitor5',a:'coruja',n:'Coruja leitora',h:'Leia 5 histórias'},
  {id:'estudioso',a:'ourico',n:'Pequeno estudioso',h:'Ouça 10 sons de letras e sílabas'},
+ {id:'cantor',a:'macaco',n:'Cantor da floresta',h:'Cante uma música até o fim'},
+ {id:'coral',a:'coruja',n:'Coral da Clareira',h:'Cante 3 músicas até o fim'},
  {id:'leitor8',a:'raposa',n:'Mestre das histórias',h:'Leia 8 histórias'},
  {id:'contador',a:'urso',n:'Contador da floresta',h:'Ouça 5 números na aba Números'},
  {id:'lendas',w:'folclore',a:'saci',n:'Guardião das lendas',h:'Leia 3 histórias do Folclore'},
