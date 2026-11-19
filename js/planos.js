@@ -34,6 +34,16 @@ function tryUnlock(){
     S.sub='completo';save();closeSheet();renderAll();irAoTopo();toast('App completo liberado! Bom proveito 🎉');
   } else toast('Código não confere. Confira o e-mail da compra e tente de novo.');
 }
+/* Link de acesso: https://endereco-do-app/?codigo=SEU-CODIGO libera o app completo sozinho (usado no e-mail de entrega). */
+function linkUnlock(){
+  try{
+    var u=new URL(location.href),c=(u.searchParams.get('codigo')||'').toUpperCase().replace(/\s+/g,'');
+    if(!c)return false;
+    u.searchParams.delete('codigo');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash);
+    if(LOJA.codes.indexOf(sha256(c))>=0){S.sub='completo';save();return true;}
+  }catch(e){}
+  return false;
+}
 function vPlanos(){
   function li(a){return a.map(function(x){return '<li>'+CK+'<span>'+x+'</span></li>';}).join('');}
   var mus=(typeof SONGS!=='undefined')?SONGS.length:0;
