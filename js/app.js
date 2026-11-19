@@ -1,8 +1,8 @@
 'use strict';
 /* ---------- render ---------- */
 function renderChrome(){
-  $('#nav').innerHTML=TABS.map(function(t){return '<button data-act="tab" data-v="'+t.id+'"'+(S.tab===t.id?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+t.i+'</svg>'+t.l+'</button>';}).join('');
-  var p=$('#planpill');p.textContent=S.sub?'App completo':'Demonstração';p.className='planpill'+(S.sub?' on':'');
+  if(S.sub&&S.tab==='planos'){S.tab='inicio';S.detail=null;}
+  $('#nav').innerHTML=TABS.filter(function(t){return !(S.sub&&t.id==='planos');}).map(function(t){return '<button data-act="tab" data-v="'+t.id+'"'+(S.tab===t.id?' aria-current="page"':'')+'><svg viewBox="0 0 24 24" aria-hidden="true">'+t.i+'</svg>'+t.l+'</button>';}).join('');
 }
 function renderMain(){
   var d=S.detail,h;
@@ -18,8 +18,9 @@ var TEMAS=['auto','claro','escuro'];
 var TEMA_ICO={auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',claro:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',escuro:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>'};
 function temaAtual(){try{var t=localStorage.getItem('clareira-tema');return TEMAS.indexOf(t)>=0?t:'auto';}catch(e){return 'auto';}}
 function applyTema(){var t=temaAtual(),r=document.documentElement;if(t==='claro')r.setAttribute('data-theme','light');else if(t==='escuro')r.setAttribute('data-theme','dark');else r.removeAttribute('data-theme');
-  var b=document.getElementById('themebtn');if(!b){b=document.createElement('button');b.id='themebtn';b.className='themebtn';b.setAttribute('data-act','theme');var pp=document.getElementById('planpill');pp.parentNode.insertBefore(b,pp);}
-  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+TEMA_ICO[t]+'</svg>';var tt='Tema: '+(t==='auto'?'automático':t==='claro'?'claro':'escuro')+' (toque para mudar)';b.title=tt;b.setAttribute('aria-label',tt);}
+  var b=document.getElementById('themebtn');if(!b){b=document.createElement('button');b.id='themebtn';b.className='themebtn';b.setAttribute('data-act','theme');var gb=document.getElementById('gearbtn');gb.parentNode.insertBefore(b,gb);}
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+TEMA_ICO[t]+'</svg>';var tt='Tema: '+(t==='auto'?'automático':t==='claro'?'claro':'escuro')+' (toque para mudar)';b.title=tt;b.setAttribute('aria-label',tt);
+}
 function renderAll(){renderChrome();renderMain();}
 function irAoTopo(){window.scrollTo(0,0);}
 
@@ -56,6 +57,10 @@ document.addEventListener('click',function(e){
   var el=e.target.closest('[data-act]');if(!el)return;
   var a=el.dataset.act,v=el.dataset.v,id=el.dataset.id,T=S.trace;
   if(a.indexOf('g_')===0){gameAct(a,el);return;}
+  if(a==='settings'){openSettings();return;}
+  if(a==='setmusic'){bgToggle();settingsRefresh();return;}
+  if(a==='volm'||a==='volp'){bgSetVol(BG.vol+(a==='volp'?.1:-.1));settingsRefresh();return;}
+  if(a==='settema'){try{localStorage.setItem('clareira-tema',v)}catch(x){}applyTema();settingsRefresh();return;}
   if(a==='theme'){var n=TEMAS[(TEMAS.indexOf(temaAtual())+1)%3];try{localStorage.setItem('clareira-tema',n)}catch(x){}applyTema();toast('Tema: '+(n==='auto'?'automático (segue o aparelho)':n==='claro'?'claro':'escuro'));}
   else if(a==='tab'){ if(el.tagName==='A')e.preventDefault(); S.tab=v;S.detail=null;S.act=null;renderAll();irAoTopo(); }
   else if(a==='world'){
@@ -109,7 +114,7 @@ document.addEventListener('click',function(e){
   else if(a==='comprar')comprar();
   else if(a==='unlock')tryUnlock();
   else if(a==='gocode'){closeSheet();S.tab='planos';S.detail=null;S.act=null;renderAll();irAoTopo();}
-  else if(a==='unsub'){S.sub=false;save();renderAll();toast('App completo removido deste aparelho');}
+  else if(a==='unsub'){S.sub=false;save();closeSheet();S.tab='inicio';S.detail=null;applyWorld();renderAll();irAoTopo();toast('App completo removido deste aparelho');}
   else if(a==='sheetclose')closeSheet();
 });
 document.addEventListener('input',function(e){
