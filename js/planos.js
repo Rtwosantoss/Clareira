@@ -31,16 +31,39 @@ function tryUnlock(){
   var el=document.getElementById('codein'),v=(el&&el.value||'').toUpperCase().replace(/\s+/g,'');
   if(!v){toast('Digite o código que você recebeu depois da compra.');return;}
   if(LOJA.codes.indexOf(sha256(v))>=0){
-    S.sub='completo';save();closeSheet();renderAll();irAoTopo();toast('App completo liberado! Bom proveito 🎉');
+    S.sub='completo';save();codigoGuardar(v);closeSheet();renderAll();irAoTopo();toast('App completo liberado! Bom proveito 🎉');
   } else toast('Código não confere. Confira o e-mail da compra e tente de novo.');
 }
+/* o código fica guardado no aparelho para a família consultar depois (Configurações) */
+function codigoGuardar(c){try{localStorage.setItem('clareira-codigo',c);}catch(e){}}
+function codigoSalvo(){try{return localStorage.getItem('clareira-codigo')||'';}catch(e){return '';}}
+function codigoCopiar(){
+  var c=codigoSalvo();if(!c)return;
+  var ok=function(){toast('Código copiado!');};
+  try{navigator.clipboard.writeText(c).then(ok,function(){toast('Seu código: '+c);});}catch(e){toast('Seu código: '+c);}
+}
+/* tela de boas-vindas depois de liberar pelo link do e-mail: mostra o código para guardar e o atalho na tela de início */
+function boasVindas(c){
+  var sh=$('#sheet');sh.hidden=false;
+  var atalho=(typeof instPode==='function'&&instPode())
+    ?'<div class="bvbox"><b>📲 Deixe o Clareira na tela de início</b><p class="meta">Abre com um toque, como um app.'+(typeof instIOS==='function'&&instIOS()?' No iPhone, o atalho guarda o progresso separado do navegador: dentro dele, digite este código de novo em Configurações ⚙️ → Já comprei.':'')+'</p><button class="btn ghost" data-act="instalar">Adicionar à tela de início</button></div>'
+    :'';
+  sh.innerHTML='<div class="scrim" data-act="sheetclose"></div><div class="panel" role="dialog" aria-modal="true" aria-labelledby="shT">'+
+   '<h2 id="shT">🎉 Bem-vindo ao Clareira completo!</h2>'+
+   '<p>Tudo está liberado: histórias, Folclore, desenhos, jogos, músicas e os livros para os pais.</p>'+
+   '<div class="bvbox"><b>🔑 Seu código de acesso</b><p class="bvcode">'+esc(c)+'</p><p class="meta">Guarde este código. Ele libera o app em outro celular, tablet ou navegador. Ele também fica salvo em Configurações ⚙️.</p><button class="btn ghost" data-act="copiarcod">Copiar código</button></div>'+
+   atalho+
+   '<div class="row"><button class="btn fox" id="bvgo" data-act="sheetclose">Começar</button></div></div>';
+  var b=$('#bvgo');if(b)b.focus();
+}
+document.addEventListener('click',function(e){var el=e.target.closest&&e.target.closest('[data-act="copiarcod"]');if(el)codigoCopiar();});
 /* Link de acesso: https://endereco-do-app/?codigo=SEU-CODIGO libera o app completo sozinho (usado no e-mail de entrega). */
 function linkUnlock(){
   try{
     var u=new URL(location.href),c=(u.searchParams.get('codigo')||'').toUpperCase().replace(/\s+/g,'');
     if(!c)return false;
     u.searchParams.delete('codigo');history.replaceState(null,'',u.pathname+(u.search||'')+u.hash);
-    if(LOJA.codes.indexOf(sha256(c))>=0){S.sub='completo';save();return true;}
+    if(LOJA.codes.indexOf(sha256(c))>=0){S.sub='completo';save();codigoGuardar(c);return c;}
   }catch(e){}
   return false;
 }

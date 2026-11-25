@@ -128,4 +128,4 @@ document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.id=
 Object.keys(CUT).forEach(function(k){document.documentElement.style.setProperty('--i-'+k,'url('+CUT[k]+')');});
 var _lk=linkUnlock();
 applyTema();applyWorld();renderAll();
-if(_lk)setTimeout(function(){toast('App completo liberado! Bom proveito 🎉');},400);
+if(_lk)setTimeout(function(){boasVindas(_lk);},400);
