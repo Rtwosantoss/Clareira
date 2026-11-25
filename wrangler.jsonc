@@ -1,7 +1,7 @@
 // Configuração do Cloudflare Workers: publica o Clareira como site estático (sem servidor).
 // O que não deve ir para o site está listado em .assetsignore.
 {
-  "name": "clareia",
+  "name": "clareira",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "."
