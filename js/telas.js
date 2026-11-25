@@ -61,7 +61,7 @@ function vInicio(){
    '<input class="nameinput" id="kidname" maxlength="16" autocomplete="off" placeholder="Ex.: Helena" value="'+esc(S.profile.name)+'">'+
    '<div class="hchips" role="group" aria-label="Faixa etária">'+
    ['3-5','6-8'].map(function(a){return '<button class="hchip" data-act="age" data-v="'+a+'" aria-pressed="'+(S.profile.age===a)+'">'+a.replace('-','–')+' anos</button>';}).join('')+
-   '</div></div><div class="hero-art">'+(S.world==='folclore'?art('curupira',{thumb:true}):art('raposa',{thumb:true}))+'</div></section>'+(S.world==='folclore'?'<section class="sec"><h2>Os amigos do Folclore</h2><div class="folkrow">'+Object.keys(FOLK).map(function(k){return '<span><i>'+(CUT[k]?'<img src="'+CUT[k]+'" alt="">':FOLK[k].e)+'</i>'+FOLK[k].n+'</span>'}).join('')+'</div></section>':'')+
+   '</div></div><div class="hero-art">'+(S.world==='folclore'?art('curupira',{thumb:true}):art('raposa',{thumb:true}))+'</div></section>'+installBanner()+(S.world==='folclore'?'<section class="sec"><h2>Os amigos do Folclore</h2><div class="folkrow">'+Object.keys(FOLK).map(function(k){return '<span><i>'+(CUT[k]?'<img src="'+CUT[k]+'" alt="">':FOLK[k].e)+'</i>'+FOLK[k].n+'</span>'}).join('')+'</div></section>':'')+
   worldsSection()+
   '<section class="sec"><h2>Hoje na Clareira</h2><div class="grid3">'+
    storyCard(st).replace('<div class="cbody">','<div class="cbody"><p class="eyebrow">Para ler juntos</p>')+act+

@@ -55,7 +55,7 @@ function settingsRefresh(){
   p.innerHTML='<h2 id="shT">Configurações</h2>'+
    '<div class="setrow"><span><b>Música de fundo</b><span class="meta">Toca baixinho enquanto a criança explora</span></span><button type="button" class="sw2" role="switch" aria-checked="'+BG.on+'" aria-label="Música de fundo" data-act="setmusic"></button></div>'+
    '<div class="setrow"><span><b>Volume da música</b><span class="meta">Aumente ou diminua o som de fundo</span></span><span class="vol"><button type="button" data-act="volm" aria-label="Diminuir volume">−</button><input type="range" id="bgvol" min="0" max="100" step="5" value="'+Math.round(BG.vol*100)+'" aria-label="Volume da música"><button type="button" data-act="volp" aria-label="Aumentar volume">+</button><output id="bgvolo">'+Math.round(BG.vol*100)+'%</output></span></div>'+
-   '<div class="setrow"><span><b>Aparência</b><span class="meta">Claro, escuro ou como o aparelho</span></span><span class="seg">'+seg('auto','Auto')+seg('claro','Claro')+seg('escuro','Escuro')+'</span></div>'+
+   installRow()+'<div class="setrow"><span><b>Aparência</b><span class="meta">Claro, escuro ou como o aparelho</span></span><span class="seg">'+seg('auto','Auto')+seg('claro','Claro')+seg('escuro','Escuro')+'</span></div>'+
    (S.sub
      ?'<div class="setrow"><span><b>App completo</b><span class="meta">Tudo liberado neste aparelho</span></span><button type="button" class="btn ghost" data-act="unsub">Remover</button></div>'
      :'<div class="setrow"><span><b>Versão de demonstração</b><span class="meta">Libere tudo por '+LOJA.preco+', pagamento único</span></span></div>'+
