@@ -3,6 +3,8 @@
    LOJA.link  = link de compra (checkout) da Cakto.
    LOJA.codes = códigos de acesso (guardados só como hash SHA-256; o código em si é enviado ao cliente após a compra). */
 var LOJA={preco:'R$ 37',link:'https://pay.cakto.com.br/3t5qrvf_1368591',codes:['69cfbe2ab4b1f670259904e0c89ae6550c3a2567d1856c396b228eab9fb9026f']};
+/* aviso mostrado junto dos botões de compra */
+function avisoEntrega(){return '<p class="entrega"><span aria-hidden="true">📩</span><span><b>Seu código chega por <span style="white-space:nowrap">e-mail</span>.</b> Depois do pagamento, enviamos o link de acesso com o código para o e-mail que você usar na compra. Se não achar, olhe no spam.</span></p>';}
 var CK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>';
 function sha256(s){
   function r(n,x){return (x>>>n)|(x<<(32-n));}
@@ -75,8 +77,8 @@ function vPlanos(){
     '<button class="btn ghost" data-act="unsub">Sair do app completo neste aparelho</button></div></div></div>';
   return '<div class="view"><div class="sec"><h1>App completo</h1><p class="lead">Um pagamento só, sem mensalidade e sem anúncios. A criança aprende brincando e os pais acompanham.</p></div>'+
   '<div class="plans">'+
-  '<div class="card plan hl"><span class="tagfox">Preço de lançamento</span><h2>Clareira, app completo</h2><p class="price">'+LOJA.preco+' <small>pagamento único, para sempre</small></p><ul>'+li([STORIES.length+' histórias com perguntas para conversar depois','Mundos da Floresta e do Folclore brasileiro','Livros curtos para os pais ('+GUIDES.length+')',KEYS.length+' desenhos para pintar, letras, números e jogos','Músicas educativas para cantar junto','Selos e álbum de conquistas','Garantia de 7 dias: se não gostar, devolvemos o valor'])+'</ul><button class="btn fox" data-act="comprar">Comprar por '+LOJA.preco+'</button></div>'+
+  '<div class="card plan hl"><span class="tagfox">Preço de lançamento</span><h2>Clareira, app completo</h2><p class="price">'+LOJA.preco+' <small>pagamento único, para sempre</small></p><ul>'+li([STORIES.length+' histórias com perguntas para conversar depois','Mundos da Floresta e do Folclore brasileiro','Livros curtos para os pais ('+GUIDES.length+')',KEYS.length+' desenhos para pintar, letras, números e jogos','Músicas educativas para cantar junto','Selos e álbum de conquistas','Garantia de 7 dias: se não gostar, devolvemos o valor'])+'</ul>'+avisoEntrega()+'<button class="btn fox" data-act="comprar">Comprar por '+LOJA.preco+'</button></div>'+
   '<div class="card plan"><h2>Demonstração</h2><p class="price">R$ 0</p><ul>'+li(['Algumas histórias, desenhos e atividades para experimentar','Vogais, números e músicas selecionadas','Sem prazo para acabar'])+'</ul><button class="btn ghost" disabled>Você está aqui</button></div>'+
-  '<div class="card plan"><h2>Já comprei</h2><p>Digite o código que chegou no e-mail da compra para liberar tudo neste aparelho.</p><input class="nameinput" id="codein" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CLAREIRA-XXXXX" aria-label="Código de acesso"><button class="btn" data-act="unlock">Liberar o app completo</button></div>'+
+  '<div class="card plan"><h2>Já comprei</h2><p>Toque no link do e-mail da compra, que libera tudo sozinho, ou digite aqui o seu código.</p><input class="nameinput" id="codein" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="CLAREIRA-XXXXX" aria-label="Código de acesso"><button class="btn" data-act="unlock">Liberar o app completo</button></div>'+
   '</div><p class="legal" style="text-align:center;font-size:14px;margin:18px 0 6px"><a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> · <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a></p></div>';
 }

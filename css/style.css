@@ -191,6 +191,8 @@ main{padding-bottom:110px}
 .panel{position:relative;width:min(520px,100%);background:var(--surface);border-radius:24px 24px 0 0;padding:24px max(20px,env(safe-area-inset-left,0px)) calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px;max-height:92%;overflow:auto}
 .panel ul{padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .note{font-size:13px;color:var(--ink2)}
+/* aviso de que o código chega por e-mail */
+.entrega{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:var(--tip);color:var(--ink);font-size:15px;line-height:1.45}
 /* boas-vindas depois da compra */
 .bvbox{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:16px;background:var(--surface2)}
 .bvbox .btn{align-self:flex-start}

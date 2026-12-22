@@ -60,7 +60,7 @@ function settingsRefresh(){
      ?'<div class="setrow"><span><b>App completo</b><span class="meta">Tudo liberado neste aparelho</span></span><button type="button" class="btn ghost" data-act="unsub">Remover</button></div>'+
       (codigoSalvo()?'<div class="setrow"><span><b>Seu código de acesso</b><span class="meta">Use para liberar em outro aparelho: <b>'+esc(codigoSalvo())+'</b></span></span><button type="button" class="btn ghost" data-act="copiarcod">Copiar</button></div>':'')
      :'<div class="setrow"><span><b>Versão de demonstração</b><span class="meta">Libere tudo por '+LOJA.preco+', pagamento único</span></span></div>'+
-      '<div class="row"><button type="button" class="btn fox" data-act="comprar">Quero o app completo</button><button type="button" class="btn ghost" data-act="gocode">Já comprei, tenho um código</button></div>')+
+      avisoEntrega()+'<div class="row"><button type="button" class="btn fox" data-act="comprar">Quero o app completo</button><button type="button" class="btn ghost" data-act="gocode">Já comprei, tenho um código</button></div>')+
    '<p class="setlinks"><a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a><a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a></p>'+
    '<div class="row"><button type="button" class="btn ghost" id="setclose" data-act="sheetclose">Fechar</button></div>';
 }

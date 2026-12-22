@@ -43,6 +43,7 @@ function openSheet(){
    '<h2 id="shT">Esse conteúdo é do app completo</h2>'+
    '<p>Pagamento único de '+LOJA.preco+', sem mensalidade e sem anúncios. Libera tudo na Clareira:</p>'+
    '<ul><li>Todas as histórias, com perguntas para conversar depois</li><li>Livros curtos para os pais sobre sono, birra, medos e escrita</li><li>Todos os desenhos, letras, jogos e músicas educativas</li></ul>'+
+   avisoEntrega()+
    '<div class="row"><button class="btn fox" id="shGo" data-act="comprar">Quero o app completo</button><button class="btn ghost" data-act="gocode">Já comprei, tenho um código</button><button class="btn ghost" data-act="sheetclose">Agora não</button></div>'+
    '<p class="note">Garantia de 7 dias: se não gostar, devolvemos o valor.</p></div>';
   $('#shGo').focus();
