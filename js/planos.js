@@ -1,8 +1,8 @@
 'use strict';
 /* ---------- app completo: compra única + código de acesso ----------
-   LOJA.link  = link de compra (checkout) da Hotmart/Cakto. Cole aqui quando o produto estiver criado.
+   LOJA.link  = link de compra (checkout) da Cakto.
    LOJA.codes = códigos de acesso (guardados só como hash SHA-256; o código em si é enviado ao cliente após a compra). */
-var LOJA={preco:'R$ 37',link:'',codes:['69cfbe2ab4b1f670259904e0c89ae6550c3a2567d1856c396b228eab9fb9026f']};
+var LOJA={preco:'R$ 37',link:'https://pay.cakto.com.br/3t5qrvf_1368591',codes:['69cfbe2ab4b1f670259904e0c89ae6550c3a2567d1856c396b228eab9fb9026f']};
 var CK='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9"/></svg>';
 function sha256(s){
   function r(n,x){return (x>>>n)|(x<<(32-n));}
